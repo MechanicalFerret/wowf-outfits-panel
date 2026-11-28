@@ -1,0 +1,8 @@
+## Interface: 16001, 16002, 16003, 16100, 16101, 16200
+## Title: Outfits Panel
+## Notes: Adds a button to the character screen that opens a panel listing your transmog outfits, with a click to equip one.
+## Version: 0.1.0
+## SavedVariables: OutfitsPanelDB
+
+OutfitsPanel.lua
+Options.lua

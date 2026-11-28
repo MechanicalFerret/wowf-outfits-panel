@@ -1,0 +1,6 @@
+package-as: OutfitsPanel
+
+ignore:
+  - README.md
+  - RESEARCH.md
+  - .github

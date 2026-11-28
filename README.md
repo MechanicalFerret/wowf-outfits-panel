@@ -2,6 +2,8 @@
 
 Outfits Panel adds a button to the character screen, to the left of the arrow that shows or hides the character stats. It opens a panel beside the character frame that lists your transmog outfits, marks the active one, and equips an outfit when you click it. Clicking anywhere outside the panel closes it. A star on each row marks a favorite; favorites are listed first (per character). It is made for World of Warcraft Forever.
 
+![The Outfits Panel on the character screen](example.png)
+
 Creating and editing outfits is still done at the transmogrifier.
 
 ## How equipping works

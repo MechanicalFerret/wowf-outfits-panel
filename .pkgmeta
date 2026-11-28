@@ -3,4 +3,5 @@ package-as: OutfitsPanel
 ignore:
   - README.md
   - RESEARCH.md
+  - example.png
   - .github

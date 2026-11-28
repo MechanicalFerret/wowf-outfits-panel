@@ -8,6 +8,9 @@
 -- the row's secure button uses that slot.
 local ADDON, ns = ...
 
+local CLICK_SOUND = (SOUNDKIT and SOUNDKIT.IG_MAINMENU_OPTION_CHECKBOX_ON) or 856
+local function Click() PlaySound(CLICK_SOUND, "Master") end
+
 local ROW_HEIGHT = 24
 local TAB_ICON = "Interface\\Icons\\INV_Chest_Cloth_17"
 
@@ -115,6 +118,7 @@ local function GetRow(i)
 		row.star.icon:SetTexture("Interface\\Common\\FavoritesIcon")
 	end
 	row.star:SetScript("OnClick", function(self)
+		Click()
 		local favorites, id = Favorites(), self:GetParent().outfit.id
 		favorites[id] = not favorites[id] or nil
 		Refresh()
@@ -140,7 +144,10 @@ local function GetRow(i)
 	row:SetAttribute("useOnKeyDown", false)
 	row:SetAttribute("type", "action")
 	row:SetAttribute("action", db.slot)
-	row:SetScript("PreClick", function(self) PlaceOutfit(self.outfit) end)
+	row:SetScript("PreClick", function(self)
+		Click()
+		PlaceOutfit(self.outfit)
+	end)
 	row:SetScript("PostClick", function()
 		if db.closeAfterEquip and not InCombatLockdown() then pane:Hide() end
 	end)
@@ -248,6 +255,7 @@ local function Setup()
 	button.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
 	button:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
 	button:SetScript("OnClick", function()
+		Click()
 		if not InCombatLockdown() then pane:SetShown(not pane:IsShown()) end
 	end)
 	button:SetScript("OnEnter", function(self)
